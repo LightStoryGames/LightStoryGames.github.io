@@ -19,11 +19,11 @@ function setLang(l) {
   document.documentElement.lang = l;
   document.documentElement.dir = l === "fa" ? "rtl" : "ltr";
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = TEXT[l][e.dataset.t]);
-  document.getElementById("lang").value = l;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   try { localStorage.setItem("lang", l); } catch (e) {}
 }
 
-document.getElementById("lang").onchange = e => setLang(e.target.value);
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
 let saved = "en";
 try { saved = localStorage.getItem("lang") || "en"; } catch (e) {}
 setLang(saved);
