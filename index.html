@@ -1,13 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RS Games</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RS Games</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <img src="logo.png" alt="RS Games" width="60">
-  <h1>RS Games</h1>
-  <p>We make games.</p>
+<header>
+  <div class="left"><button id="open" aria-label="Menu">☰</button><a class="home" href="index.html">HOME</a></div>
+  <a class="logo" href="index.html"><img src="logo.png" alt="RS Games"></a>
+  <a class="store" href="games.html">STORE</a>
+</header>
+
+<aside id="menu">
+  <button id="close" aria-label="Close">✕</button>
+  <a href="index.html">Home</a><a href="games.html">Games</a><a href="news.html">News</a><a href="studio.html">Studio</a><a href="contact.html">Contact</a>
+  <b>RS GAMES</b>
+</aside>
+<div id="shade"></div>
+
+<div class="hero">
+  <h1>GAME NAME</h1>
+  <p>A NEW GAME FROM RS GAMES</p>
+  <div class="platforms"><span>PC</span><span>COMING SOON</span></div>
+</div>
+
+<footer>
+  <div class="cols"><a href="index.html">Home</a><a href="studio.html">Studio</a><a href="contact.html">Contact</a><a href="news.html">News</a></div>
+  <small>© 2026 RS Games. All rights reserved.</small>
+</footer>
+
+<script>
+const menu=document.getElementById('menu');
+document.getElementById('open').onclick=()=>menu.classList.add('open');
+['close','shade'].forEach(i=>document.getElementById(i).onclick=()=>menu.classList.remove('open'));
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+</script>
 </body>
 </html>
