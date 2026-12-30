@@ -30,3 +30,9 @@ aside b{margin-top:auto;padding:30px;font-size:26px}
 aside.open+#shade{display:block}
 @media(max-width:600px){header{padding:0 12px}.home{display:none}.store{font-size:15px;padding:10px 16px}}
 .page{min-height:80vh;padding-top:160px}
+.right{display:flex;align-items:center;gap:12px}
+#lang{font:inherit;padding:8px;border:2px solid var(--red);border-radius:6px;background:var(--cream);color:var(--ink);cursor:pointer}
+html[dir=rtl] body{font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif}
+html[dir=rtl] .hero h1,html[dir=rtl] .hero p{letter-spacing:0}
+html[dir=rtl] aside a,html[dir=rtl] aside b{direction:rtl}
+@media(max-width:600px){.logo img{width:76px;height:76px}.logo{top:12px}.right{gap:6px}.store{padding:8px;font-size:13px}#lang{width:52px;padding:6px 2px;font-size:13px}}
